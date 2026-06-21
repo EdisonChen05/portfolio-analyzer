@@ -48,27 +48,36 @@ st.sidebar.header("Portfolio Input")
 
 tickers_input = st.sidebar.text_input(
     "Enter stock tickers separated by commas",
-    "AAPL, MSFT, NVDA"
+    "AAPL, MSFT, NVDA",
+    key="portfolio_tickers"
 )
 
 shares_input = st.sidebar.text_input(
     "Enter shares separated by commas",
-    "5, 3, 2"
+    "5, 3, 2",
+    key="portfolio_shares"
 )
 
 average_cost_input = st.sidebar.text_input(
     "Enter average costs separated by commas",
-    "180, 330, 450"
+    "180, 330, 450",
+    key="portfolio_average_costs"
 )
 
 period = st.sidebar.selectbox(
     "Choose time period",
     ["1mo", "3mo", "6mo", "1y", "2y", "5y"],
-    index=3
+    index=3,
+    key="portfolio_period"
 )
 
 
-if st.sidebar.button("Analyze Portfolio"):
+analyze_button = st.sidebar.button(
+    "Analyze Portfolio",
+    key="analyze_portfolio_button"
+)
+
+if analyze_button:
     try:
         tickers = parse_tickers(tickers_input)
         shares = parse_numbers(shares_input)
